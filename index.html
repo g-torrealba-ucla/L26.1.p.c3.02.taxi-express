@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso - HTML Plano</title>
+</head>
+
+<body>
+
+  <section id="body">
+    <h2>Gestión de notas (HTML Plano)</h2>
+    <button id="body_btNuevoCliente">Nuevo cliente</button>
+    <hr>
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Edad</th>
+          <th>Sexo</th>
+          <th>Servicio</th>
+        </tr>
+      </thead>
+      <tbody id="body_clientes"></tbody>
+    </table>
+    <hr>
+    <div>
+      Cantidad de clientes femeninas mayores de edad: <span id="body_lblCntFemMayores">0</span>
+    </div>
+    <div>
+      La menor edad atendida fue de: <span id="body_lblMenorEdad">0</span>
+    </div>
+    <div>
+      El promedio de edad de los clientes es de: <span id="body_lblPromedioEdad">0</span>
+    </div>
+  </section>
+
+  <section id="cliente" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 300px;">
+    <h5 id="cliente_lblCliente">Procesar Cliente</h5>
+    <div>
+      <label>Nombre:
+        <input type="text" id="cliente_inNombre" placeholder="Nombre del cliente">
+      </label>
+    </div>
+    <div>
+      <label>Edad:
+        <input type="number" id="cliente_inEdad" placeholder="Ej: 25">
+      </label>
+    </div>
+    <div>
+      <label>Sexo:
+        <select id="cliente_inSexo">
+          <option value="1">Masculino</option>
+          <option value="2">Femenino</option>
+        </select>
+      </label>
+    </div>
+    <div>
+      <label>Servicio:
+        <select id="cliente_inServicio">
+          <option value="1">Largo Urbano</option>
+          <option value="2">Corto Urbano</option>
+        </select>
+      </label>
+    </div>
+    <br>
+    <button id="cliente_btCancelar">Cancelar</button>
+    <button id="cliente_btAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    import Cl_cTransporte from "./dist/controllers/Cl_cTransporte.js";
+    import Cl_cCliente from "./dist/controllers/Cl_cCliente.js";
+
+    // Importamos SOLO las vistas planas
+    import Cl_vTransporte from "./dist/views/Cl_vTransporte.js";
+    import Cl_vCliente from "./dist/views/Cl_vCliente.js";
+
+    // 1. Instanciamos las vistas
+    const vistaTransporte = new Cl_vTransporte();
+    const vistaCliente = new Cl_vCliente();
+
+    // 2. Inyectamos las vistas en los controladores (¡La magia ocurre aquí!)
+    const controladorCliente = new Cl_cCliente(vistaCliente);
+    new Cl_cTransporte(vistaTransporte, controladorCliente);
+  </script>
+</body>
+
+</html>
