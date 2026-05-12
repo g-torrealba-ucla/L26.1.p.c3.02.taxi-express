@@ -9,8 +9,11 @@
  * femeninas mayores de edad, b) cuál ha sido la menor edad atendida, c) promedio de edad de
  * los clientes.
  * Al ser consultada por la forma como desean que se presente la salida, la empresa suministra
- * el siguiente formato, informando que Juan (20 años) tomó servicio corto, Ana (19) largo,
- * Lin (18) corto, y Mary (15) largo:
+ * el siguiente formato, informando que 
+ * Juan (20 años) tomó servicio corto, 
+ * Ana (19) largo,
+ * Lin (18) corto,
+ * Mary (15) largo:
  *
  * Demo salidas:
  * Cantidad de clientes femeninas mayores de edad: 2
